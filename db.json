@@ -1,0 +1,132 @@
+{
+  "users": [],
+  "products": [
+    {
+      "id": "prod-1",
+      "name": "Wireless ANC Headphones",
+      "description": "Premium active noise-canceling headphones with 40-hour battery life and high-fidelity sound quality.",
+      "price": 199.99,
+      "imageUrl": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60",
+      "category": "Electronics",
+      "stock": 25
+    },
+    {
+      "id": "prod-2",
+      "name": "Minimalist Leather Wallet",
+      "description": "Sleek, genuine full-grain leather wallet with RFID blocking technology and slim card slots.",
+      "price": 45,
+      "imageUrl": "https://images.unsplash.com/photo-1627124765135-56c2c779424e?w=500&auto=format&fit=crop&q=60",
+      "category": "Accessories",
+      "stock": 40
+    },
+    {
+      "id": "prod-3",
+      "name": "Premium Cotton Hoodie",
+      "description": "Ultra-soft heavyweight fleece hoodie, pre-shrunk and tailored for a modern, cozy fit.",
+      "price": 65,
+      "imageUrl": "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&auto=format&fit=crop&q=60",
+      "category": "Apparel",
+      "stock": 50
+    },
+    {
+      "id": "prod-4",
+      "name": "Ergonomic Mechanical Keyboard",
+      "description": "Compact 75% mechanical keyboard with hot-swappable tactile brown switches and RGB backlighting.",
+      "price": 129.99,
+      "imageUrl": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=500&auto=format&fit=crop&q=60",
+      "category": "Electronics",
+      "stock": 12
+    },
+    {
+      "id": "prod-5",
+      "name": "Stainless Steel Water Bottle",
+      "description": "Double-walled vacuum insulated bottle that keeps your drinks cold for 24 hours or hot for 12 hours.",
+      "price": 29.99,
+      "imageUrl": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500&auto=format&fit=crop&q=60",
+      "category": "Kitchen",
+      "stock": 35
+    },
+    {
+      "id": "prod-6",
+      "name": "Premium Canvas Backpack",
+      "description": "Water-resistant travel backpack with dedicated 15.6 inch laptop sleeve and ergonomic straps.",
+      "price": 79.99,
+      "imageUrl": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=500&auto=format&fit=crop&q=60",
+      "category": "Accessories",
+      "stock": 20
+    },
+    {
+      "id": "prod-7",
+      "name": "Smart Fitness Watch",
+      "description": "Advanced health tracking smartwatch with AMOLED display, heart rate monitor, and GPS tracking.",
+      "price": 149.99,
+      "imageUrl": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60",
+      "category": "Electronics",
+      "stock": 18
+    },
+    {
+      "id": "prod-8",
+      "name": "Pour-Over Artisan Coffee Maker",
+      "description": "Heat-resistant borosilicate glass carafe with permanent stainless steel mesh filter for rich flavor.",
+      "price": 42.5,
+      "imageUrl": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=500&auto=format&fit=crop&q=60",
+      "category": "Kitchen",
+      "stock": 30
+    },
+    {
+      "id": "prod-9",
+      "name": "Classic Polarized Sunglasses",
+      "description": "Timeless unisex frame design with UV400 protective polarized lenses and durable steel hinges.",
+      "price": 55,
+      "imageUrl": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=500&auto=format&fit=crop&q=60",
+      "category": "Accessories",
+      "stock": 45
+    },
+    {
+      "id": "prod-10",
+      "name": "Denim Jacket Classic Edition",
+      "description": "Vintage wash 100% cotton denim jacket with button closure and chest flap pockets.",
+      "price": 89.99,
+      "imageUrl": "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=500&auto=format&fit=crop&q=60",
+      "category": "Apparel",
+      "stock": 22
+    },
+    {
+      "id": "prod-11",
+      "name": "True Wireless Earbuds Pro",
+      "description": "Compact wireless earbuds with touch controls, IPX7 water resistance, and crystal-clear calls.",
+      "price": 119,
+      "imageUrl": "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=500&auto=format&fit=crop&q=60",
+      "category": "Electronics",
+      "stock": 15
+    },
+    {
+      "id": "prod-12",
+      "name": "Pre-Seasoned Cast Iron Skillet",
+      "description": "Heavy-duty 10.25 inch cast iron frying pan for perfect searing, baking, braising, and frying.",
+      "price": 54.99,
+      "imageUrl": "https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=500&auto=format&fit=crop&q=60",
+      "category": "Kitchen",
+      "stock": 28
+    },
+    {
+      "id": "prod-13",
+      "name": "Urban Cushioned Running Shoes",
+      "description": "Lightweight breathable mesh sneakers with responsive foam cushioning for ultimate daily comfort.",
+      "price": 110,
+      "imageUrl": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500&auto=format&fit=crop&q=60",
+      "category": "Apparel",
+      "stock": 16
+    },
+    {
+      "id": "prod-14",
+      "name": "Acoustic Desktop Bluetooth Speaker",
+      "description": "Retro wooden cabinet speaker with deep bass radiator, 3.5mm AUX input, and Bluetooth 5.2.",
+      "price": 85,
+      "imageUrl": "https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500&auto=format&fit=crop&q=60",
+      "category": "Electronics",
+      "stock": 14
+    }
+  ],
+  "orders": []
+}

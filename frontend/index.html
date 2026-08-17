@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StoreFlow | Modern E-Commerce Store</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Store Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="light-theme"> <!-- Default light theme for fresh retail store vibe -->
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="nav-brand">
+        <i data-lucide="shopping-bag" class="brand-icon"></i>
+        <span>StoreFlow</span>
+      </div>
+
+      <!-- Navigation tabs -->
+      <nav class="nav-menu">
+        <button id="tab-shop" class="nav-tab active">Shop</button>
+        <button id="tab-orders" class="nav-tab" style="display: none;">Track Orders</button>
+        <button id="tab-admin" class="nav-tab" style="display: none;">Admin Panel</button>
+      </nav>
+
+      <!-- Right side controls -->
+      <div class="nav-actions">
+        <!-- Auth state -->
+        <div id="auth-unlogged" class="auth-unlogged">
+          <button id="open-auth-btn" class="btn btn-secondary">Sign In</button>
+        </div>
+        
+        <div id="auth-logged" class="auth-logged" style="display: none;">
+          <div class="user-badge">
+            <span id="nav-username">Name</span>
+            <span id="nav-userrole" class="role-tag user">User</span>
+          </div>
+          <button id="logout-btn" class="btn btn-icon-only" title="Logout">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+
+        <!-- Cart trigger -->
+        <button id="cart-trigger-btn" class="btn btn-primary cart-btn">
+          <i data-lucide="shopping-cart"></i>
+          <span class="cart-label">Cart</span>
+          <span id="cart-badge-count" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="main-content">
+    
+    <!-- SHOP VIEW -->
+    <section id="view-shop" class="content-view active">
+      <div class="shop-layout">
+        <!-- Sidebar filters -->
+        <aside class="shop-sidebar">
+          <div class="sidebar-block">
+            <h3>Search Products</h3>
+            <div class="search-box">
+              <i data-lucide="search"></i>
+              <input type="text" id="product-search" placeholder="Type name...">
+            </div>
+          </div>
+          
+          <div class="sidebar-block">
+            <h3>Categories</h3>
+            <ul class="category-list" id="category-filter-list">
+              <li><button class="cat-btn active" data-category="all">All Categories</button></li>
+              <li><button class="cat-btn" data-category="Electronics">💻 Electronics</button></li>
+              <li><button class="cat-btn" data-category="Apparel">👕 Apparel</button></li>
+              <li><button class="cat-btn" data-category="Accessories">🎒 Accessories</button></li>
+              <li><button class="cat-btn" data-category="Kitchen">🍳 Kitchen</button></li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Product grid content -->
+        <div class="shop-catalog">
+          <div class="catalog-header">
+            <h2 id="catalog-title">All Products</h2>
+            <span class="product-result-count" id="product-count-label">6 items found</span>
+          </div>
+          
+          <div class="product-grid" id="product-grid-container">
+            <!-- Dynamic product cards -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDERS VIEW (TRACKING) -->
+    <section id="view-orders" class="content-view">
+      <div class="orders-container">
+        <h2>Your Purchase History</h2>
+        <p class="section-subtitle">View receipt details and follow your shipment status in real time.</p>
+        
+        <div id="orders-list-container" class="orders-list">
+          <!-- Dynamic order items -->
+          <div class="no-orders-message">
+            <i data-lucide="package-open"></i>
+            <p>You have not placed any orders yet.</p>
+            <button class="btn btn-primary" onclick="switchToTab('shop')">Start Shopping</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMIN PANEL -->
+    <section id="view-admin" class="content-view">
+      <div class="admin-container">
+        <div class="admin-header-row">
+          <div>
+            <h2>Admin Management Center</h2>
+            <p class="section-subtitle">Maintain catalog item inventory and dispatch customer purchases.</p>
+          </div>
+          <!-- Admin Tabs -->
+          <div class="admin-tab-row">
+            <button id="admin-subtab-products" class="admin-subtab active">Products Inventory</button>
+            <button id="admin-subtab-orders" class="admin-subtab">Customer Orders</button>
+          </div>
+        </div>
+
+        <!-- Admin Products Tab -->
+        <div id="admin-panel-products" class="admin-subpanel active">
+          <div class="admin-action-row">
+            <h3>Storefront Inventory</h3>
+            <button id="admin-add-product-btn" class="btn btn-primary">
+              <i data-lucide="plus"></i>
+              <span>Add Product</span>
+            </button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Stock Status</th>
+                  <th style="width: 120px; text-align: center;">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-product-rows">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Orders Tab -->
+        <div id="admin-panel-orders" class="admin-subpanel">
+          <h3>Customer Orders Dispatcher</h3>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Items Purchased</th>
+                  <th>Total Paid</th>
+                  <th>Delivery Status</th>
+                  <th style="width: 180px; text-align: center;">Fulfill Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-order-rows">
+                <!-- Injected dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CART SIDEBAR DRAWER -->
+  <div id="cart-drawer-overlay" class="drawer-overlay">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <div class="drawer-title">
+          <i data-lucide="shopping-cart"></i>
+          <h2>Your Cart</h2>
+        </div>
+        <button id="cart-close-btn" class="drawer-close-btn">&times;</button>
+      </div>
+
+      <div class="drawer-body" id="cart-items-container">
+        <!-- Cart list rows dynamic -->
+      </div>
+
+      <div class="drawer-footer">
+        <div class="cart-breakdown">
+          <div class="breakdown-row">
+            <span>Subtotal</span>
+            <span id="cart-subtotal">$0.00</span>
+          </div>
+          <div class="breakdown-row">
+            <span>Shipping</span>
+            <span id="cart-shipping" class="free-shipping">FREE</span>
+          </div>
+          <div class="breakdown-row total-row">
+            <span>Total</span>
+            <span id="cart-total">$0.00</span>
+          </div>
+        </div>
+
+        <div id="cart-auth-warning" class="cart-auth-warning">
+          <span>* Please login to checkout and track order status</span>
+        </div>
+
+        <button id="cart-checkout-btn" class="btn btn-primary btn-block checkout-btn" disabled>
+          <span>Complete Order</span>
+          <i data-lucide="credit-card"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATION DIALOG MODAL -->
+  <div id="auth-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="auth-modal-title">Sign In to StoreFlow</h2>
+        <button id="auth-close-btn" class="modal-close-btn">&times;</button>
+      </div>
+      
+      <div class="auth-tabs">
+        <button id="auth-tab-login" class="auth-tab active">Log In</button>
+        <button id="auth-tab-register" class="auth-tab">Sign Up</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active">
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <div class="input-wrapper">
+              <i data-lucide="user"></i>
+              <input type="text" id="login-username" placeholder="Enter username" required autocomplete="username">
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <div class="input-wrapper">
+              <i data-lucide="lock"></i>
+              <input type="password" id="login-password" placeholder="Enter password" required autocomplete="current-password">
+            </div>
+          </div>
+          
+          <div class="form-error" id="login-error"></div>
+          
+          <button type="submit" class="btn btn-primary btn-block">
+            <span>Sign In</span>
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form">
+          <div class="form-group">
+            <label for="register-username">Username</label>
+            <div class="input-wrapper">
+              <i data-lucide="user"></i>
+              <input type="text" id="register-username" placeholder="Choose a username" required autocomplete="username">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="register-password">Password (min. 6 chars)</label>
+            <div class="input-wrapper">
+              <i data-lucide="lock"></i>
+              <input type="password" id="register-password" placeholder="Choose a password" required autocomplete="new-password">
+            </div>
+          </div>
+
+          <!-- Developer helper to select admin role -->
+          <div class="form-group">
+            <label for="register-role">User Type / Access Role</label>
+            <div class="input-wrapper">
+              <i data-lucide="shield"></i>
+              <select id="register-role">
+                <option value="User">Standard Customer (Browse, Cart, Order Tracker)</option>
+                <option value="Admin">Administrator (Product Inventory & Order Fulfillment)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-error" id="register-error"></div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <span>Create Account</span>
+            <i data-lucide="user-plus"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT INVENTORY DIALOG MODAL (Admin Add/Edit) -->
+  <div id="product-modal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="product-modal-title">Add Store Product</h2>
+        <button id="product-close-btn" class="modal-close-btn">&times;</button>
+      </div>
+      
+      <form id="product-form">
+        <div class="modal-body">
+          <input type="hidden" id="product-id">
+
+          <div class="form-group">
+            <label for="product-name">Product Name *</label>
+            <input type="text" id="product-name" placeholder="Enter product name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="product-description">Description</label>
+            <textarea id="product-description" placeholder="Enter product description" rows="3"></textarea>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group half-width">
+              <label for="product-price">Price ($) *</label>
+              <input type="number" id="product-price" step="0.01" min="0.01" placeholder="99.99" required>
+            </div>
+            
+            <div class="form-group half-width">
+              <label for="product-stock">Stock Qty *</label>
+              <input type="number" id="product-stock" min="0" placeholder="10" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group half-width">
+              <label for="product-category">Category *</label>
+              <select id="product-category" required>
+                <option value="Electronics">💻 Electronics</option>
+                <option value="Apparel">👕 Apparel</option>
+                <option value="Accessories">🎒 Accessories</option>
+                <option value="Kitchen">🍳 Kitchen</option>
+              </select>
+            </div>
+            
+            <div class="form-group half-width">
+              <label for="product-image">Image URL</label>
+              <input type="text" id="product-image" placeholder="Unsplash URL or default">
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" id="product-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHECKOUT & PAYMENT MODAL -->
+  <div id="checkout-modal" class="modal-overlay">
+    <div class="modal-card checkout-modal-card">
+      <div class="modal-header">
+        <div class="checkout-header-title">
+          <i data-lucide="shield-check" class="checkout-icon"></i>
+          <h2>Secure Checkout</h2>
+        </div>
+        <button id="checkout-close-btn" class="modal-close-btn">&times;</button>
+      </div>
+
+      <!-- Checkout Progress Indicator -->
+      <div class="checkout-stepper-header">
+        <div class="chk-step active" id="chk-step-1-indicator">1. Address</div>
+        <div class="chk-step" id="chk-step-2-indicator">2. Payment</div>
+        <div class="chk-step" id="chk-step-3-indicator">3. Confirmation</div>
+      </div>
+
+      <form id="checkout-form">
+        <!-- STEP 1: SHIPPING ADDRESS -->
+        <div id="chk-step-1" class="checkout-step-panel active">
+          <div class="modal-body">
+            <h3 class="form-section-title">Shipping & Delivery Details</h3>
+            
+            <div class="form-group">
+              <label for="chk-name">Full Name *</label>
+              <div class="input-wrapper">
+                <i data-lucide="user"></i>
+                <input type="text" id="chk-name" placeholder="John Doe" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="chk-address">Street Address *</label>
+              <div class="input-wrapper">
+                <i data-lucide="map-pin"></i>
+                <input type="text" id="chk-address" placeholder="123 Main Street, Apt 4B" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group half-width">
+                <label for="chk-city">City *</label>
+                <input type="text" id="chk-city" placeholder="New York" required>
+              </div>
+
+              <div class="form-group half-width">
+                <label for="chk-zip">Zip / Postal Code *</label>
+                <input type="text" id="chk-zip" placeholder="10001" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" id="chk-to-step2-btn" class="btn btn-primary btn-block">
+              <span>Proceed to Payment</span>
+              <i data-lucide="arrow-right"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 2: PAYMENT METHOD -->
+        <div id="chk-step-2" class="checkout-step-panel" style="display: none;">
+          <div class="modal-body">
+            <h3 class="form-section-title">Credit / Debit Card Details</h3>
+
+            <!-- Mock Card Visual -->
+            <div class="mock-credit-card">
+              <div class="card-chip"></div>
+              <div class="card-number-display" id="card-num-display">•••• •••• •••• ••••</div>
+              <div class="card-bottom-row">
+                <div>
+                  <span class="card-label">CARDHOLDER</span>
+                  <div class="card-val" id="card-name-display">YOUR NAME</div>
+                </div>
+                <div>
+                  <span class="card-label">EXPIRES</span>
+                  <div class="card-val" id="card-exp-display">MM/YY</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="chk-card-num">Card Number *</label>
+              <div class="input-wrapper">
+                <i data-lucide="credit-card"></i>
+                <input type="text" id="chk-card-num" placeholder="4532 1234 5678 9012" maxlength="19" required>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group half-width">
+                <label for="chk-card-exp">Expires *</label>
+                <input type="text" id="chk-card-exp" placeholder="12/28" maxlength="5" required>
+              </div>
+
+              <div class="form-group half-width">
+                <label for="chk-card-cvc">CVC / CVV *</label>
+                <input type="password" id="chk-card-cvc" placeholder="123" maxlength="4" required>
+              </div>
+            </div>
+
+            <div class="payment-order-summary">
+              <div class="summary-line"><span>Subtotal:</span><strong id="chk-summary-subtotal">$0.00</strong></div>
+              <div class="summary-line"><span>Sales Tax (8%):</span><strong id="chk-summary-tax">$0.00</strong></div>
+              <div class="summary-line"><span>Shipping:</span><strong class="free-shipping">FREE</strong></div>
+              <div class="summary-line total-line"><span>Grand Total:</span><strong id="chk-summary-total">$0.00</strong></div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" id="chk-back-to-step1-btn" class="btn btn-secondary">Back</button>
+            <button type="submit" class="btn btn-primary">
+              <i data-lucide="lock"></i>
+              <span>Pay & Place Order</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- STEP 3: SUCCESS CONFIRMATION -->
+        <div id="chk-step-3" class="checkout-step-panel" style="display: none;">
+          <div class="modal-body text-center checkout-success-body">
+            <div class="success-icon-wrapper">
+              <i data-lucide="check-circle-2"></i>
+            </div>
+            <h2>Payment Successful!</h2>
+            <p>Thank you for your order. Your transaction has been approved.</p>
+            
+            <div class="receipt-box">
+              <div class="receipt-row"><span>Transaction ID:</span><strong id="rcpt-txn-id">TXN-00000</strong></div>
+              <div class="receipt-row"><span>Order ID:</span><strong id="rcpt-order-id">ORD-00000</strong></div>
+              <div class="receipt-row"><span>Amount Paid:</span><strong id="rcpt-amount">$0.00</strong></div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" id="chk-finish-btn" class="btn btn-primary btn-block">
+              <span>View Order Status</span>
+              <i data-lucide="truck"></i>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION CONTAINER -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Application Controller script -->
+  <script src="app.js"></script>
+</body>
+</html>
